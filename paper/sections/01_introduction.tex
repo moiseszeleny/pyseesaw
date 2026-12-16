@@ -1,0 +1,96 @@
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+The type-I seesaw mechanism~\cite{Minkowski:1977sc,Yanagida:1979as,Gell-Mann:1979vob,Mohapatra:1979ia,Schechter:1980gr}
+remains the simplest explanation of the smallness of neutrino masses. Adding
+$m$ gauge-singlet fermions $N_R$ to the Standard Model with Dirac couplings
+$\mD = Y v/\sqrt{2}$ and a Majorana mass matrix $\MR$, the neutral-lepton mass
+matrix in the basis $(\nu_L, N_R^c)$ is
+\begin{equation}
+  \Mnu = \begin{pmatrix} 0 & \mD \\ \mD^T & \MR \end{pmatrix} .
+  \label{eq:intro-M}
+\end{equation}
+For $\mD \ll \MR$ its block diagonalization gives, at first order in
+$\mD\MR^{-1}$, the familiar seesaw formula
+$m_\nu \simeq -\mD \MR^{-1}\mD^T$ for the light states, heavy states with
+masses close to the eigenvalues of $\MR$, and an active--heavy mixing
+$\Theta \simeq \mD^* \MR^{-1}$~\cite{Schechter:1981cv}. The corrections are of
+relative order $\Theta^2$ and can be organized to any order in the
+expansion~\cite{Grimus:2000vj}.
+
+Almost every phenomenological study uses this first-order picture, usually
+through the Casas--Ibarra parametrization~\cite{Casas:2001sr}, which writes
+$\mD$ in terms of the measured light masses and mixing, the heavy masses and a
+complex orthogonal matrix. The minimal seesaw with two singlets, $(n,m)=(3,2)$,
+is the most economical version consistent with oscillation data and leaves the
+lightest neutrino massless~\cite{Frampton:2002qc,Ibarra:2003up}. Non-unitarity
+of the light-neutrino mixing~\cite{Broncano:2002rw,Antusch:2006vwa}, charged
+lepton flavor violation (LFV)~\cite{Ilakovac:1994kj,Alonso:2012ji}, and the
+global constraints on heavy-neutrino mixing~\cite{Fernandez-Martinez:2016lgt,Blennow:2023mqx}
+are then all expressed through the first-order $\Theta$. The question of when
+this is accurate, and when it is not, has a practical edge: current LFV
+searches reach $\mathcal{B}(\mu\to e\gamma) < 1.5\times10^{-13}$~\cite{MEGII:2025gzr},
+oscillation parameters are known at the percent level~\cite{Esteban:2024eli},
+and scenarios such as resonant leptogenesis~\cite{Pilaftsis:2003gt} or
+leptogenesis from heavy-neutrino oscillations~\cite{Akhmedov:1998qx,Shaposhnikov:2008pf}
+depend on mass splittings of the heavy states far below their masses.
+
+Two complementary routes go beyond first order. The \emph{inverse} route starts
+from the physical masses and mixing and reconstructs $\mD$ and $\MR$ exactly.
+Several all-order parametrizations of this kind exist~\cite{Xing:2007zj,Blennow:2011vn,Donini:2012tt,Agostinho:2017wfs},
+including a recent exact parametrization of the minimal seesaw with its LFV,
+non-unitarity and leptogenesis phenomenology~\cite{Chen:2025exact}. The
+\emph{direct} route starts from the Lagrangian parameters $(\mD,\MR)$ and asks
+for the physical masses and mixing as explicit functions of them. This is the
+question a model builder faces when $\mD$ and $\MR$ are fixed by a flavor
+symmetry or a texture, and it has received much less attention. It is limited
+by algebra rather than by physics: the masses are roots of a characteristic
+polynomial whose degree grows with $n$ and $m$, and a formula in radicals
+exists only if its Galois group is solvable.
+
+In this paper we solve the direct problem completely for all $(n,m)$ with
+$n,m\le3$, and we use the exact results to quantify the first-order
+approximation. Our main results are the following.
+\begin{enumerate}
+\item \emph{Solvability.} We determine, with proof, the Galois group of the
+  characteristic polynomial for every $(n,m)\le(3,3)$, for real and complex
+  $\mD$. The physical masses can be written in radicals only when the number
+  of massive states $k=m+\min(n,m)$ is at most four, that is for $(n,1)$,
+  $(1,2)$, $(2,2)$, $(3,2)$ and $(1,3)$. For $(2,3)$ and $(3,3)$ the groups are
+  $S_5$ and $S_6$, and no such formula exists. Texture zeros lower the group
+  only when they split the mass matrix into disconnected blocks; degenerate
+  heavy neutrinos with real $\mD$ give a solvable $(3,3)$ case that CP phases
+  destroy.
+\item \emph{Closed forms.} We give the exact masses and mixing matrix of the
+  minimal seesaw $(3,2)$, with and without CP phases, in a compact form as a
+  short chain of definitions, together with the general exact inverse
+  parametrization up to $(3,3)$.
+\item \emph{Numerical precision.} At realistic hierarchies a double-precision
+  diagonalization of the full matrix loses $\log_{10}(M/m_\nu)$ digits: the
+  light masses are off by about $4\%$ at $M=10^4$~GeV and carry no correct digit
+  above $10^6$~GeV. We give the working precision that an exact computation
+  requires.
+\item \emph{Exact versus first order.} For oscillation observables,
+  non-unitarity and $\mu\to e\gamma$, the first-order results differ from the
+  exact ones by a relative amount of order $U^2=\sum|\Theta_{\alpha i}|^2$,
+  far below experimental sensitivity in the allowed parameter space. The heavy
+  sector is different: when the input splitting of the heavy masses is
+  comparable to the light masses, the first-order Casas--Ibarra matrix shifts
+  the physical splitting by $m_3-m_2\simeq0.04$~eV (normal ordering),
+  independently of the size of the mixing. This shift is the
+  Yukawa-induced splitting known from the $\nu$MSM~\cite{Shaposhnikov:2006nn,Shaposhnikov:2008pf};
+  here we quantify it and show that the exact parametrization removes it.
+\end{enumerate}
+All results are obtained with the open-source package \pyseesaw{}, which
+implements the symbolic and high-precision numerical methods used here and
+reproduces every table and figure.
+
+The paper is organized as follows. Section~\ref{sec:framework} sets up the
+Takagi factorization of Eq.~\eqref{eq:intro-M}, the counting of physical
+states and parameters, and the first-order expansion. Section~\ref{sec:galois}
+derives the Galois groups, and Sec.~\ref{sec:closed} presents the closed forms.
+Section~\ref{sec:exactci} discusses the exact Casas--Ibarra parametrization and
+the numerical precision it requires. Section~\ref{sec:pheno} compares exact
+and first-order phenomenology, and Sec.~\ref{sec:conclusions} concludes.
