@@ -1,0 +1,165 @@
+% ============================================================================
+\section{Framework}
+\label{sec:framework}
+% ============================================================================
+
+\subsection{Mass matrix and Takagi factorization}
+\label{sec:takagi}
+
+We consider $n$ active neutrinos $\nu_{L\alpha}$ and $m$ singlets $N_{Ri}$, in the
+basis where the charged-lepton mass matrix is diagonal. After electroweak
+symmetry breaking the Majorana mass term is
+$-\tfrac12\,\overline{n_L}\,\Mnu\, n_L^c+\text{h.c.}$, with
+$n_L=(\nu_L, N_R^c)^T$ and $\Mnu$ the complex symmetric
+$(n+m)\times(n+m)$ matrix of Eq.~\eqref{eq:intro-M}. Here $\mD$ is a complex
+$n\times m$ matrix and $\MR$ a complex symmetric $m\times m$ matrix.
+
+A complex symmetric matrix is diagonalized by a unitary congruence, the Takagi
+factorization~\cite{Takagi:1925,Dreiner:2008tw}. We use throughout
+\begin{equation}
+  U^T \Mnu\, U = \diag(m_1,\dots,m_{n+m}), \qquad m_i \ge 0 ,
+  \label{eq:takagi}
+\end{equation}
+with $U$ unitary, so that $n_L = U\, \chi_L$ in terms of the mass eigenstates
+$\chi_L$. The $m_i$ are the singular values of $\Mnu$: the $m_i^2$ are the
+eigenvalues of the Hermitian matrix $\Mnu^\dagger \Mnu$, and the columns of
+$U$ are its eigenvectors, with phases fixed so that the right-hand side of
+Eq.~\eqref{eq:takagi} is real and non-negative. When $\Mnu$ is real it is
+diagonalized by an orthogonal matrix $O$ with real eigenvalues
+$\lambda_i = \pm m_i$; then $U = O\,\diag(\rho_i)$ with $\rho_i = 1$ for
+$\lambda_i>0$ and $\rho_i = i$ for $\lambda_i<0$. In the seesaw regime the
+light eigenvalues are the negative ones, so light states carry the Majorana
+phase $i$ even in the CP-conserving case.
+
+We write the unitary matrix in blocks,
+\begin{equation}
+  U = \begin{pmatrix} N & \Theta \\ \cdot & \cdot \end{pmatrix},
+  \label{eq:U-blocks}
+\end{equation}
+where the $n\times n$ block $N$ is the mixing of the active flavors with the
+light states and the $n\times m$ block $\Theta$ their mixing with the heavy
+states. Unitarity of $U$ gives $NN^\dagger + \Theta\Theta^\dagger = 1$
+exactly. Writing $N$ in polar form, with $1-\eta=(NN^\dagger)^{1/2}$,
+\begin{equation}
+  N = (1-\eta)\, V, \qquad
+  1-\eta = \left(1-\Theta\Theta^\dagger\right)^{1/2},
+  \label{eq:eta}
+\end{equation}
+with $V$ unitary and $\eta$ Hermitian, separates the non-unitarity $\eta$
+from the unitary part $V$. A global fit that assumes a unitary mixing matrix
+measures $V$; we identify $V$ with the PMNS matrix and read the mixing angles
+from it. Equation~\eqref{eq:eta} holds to all orders. Only the relation
+between $\Theta$ and the Lagrangian parameters is approximated at first order.
+
+\subsection{Physical states and parameters}
+\label{sec:counting}
+
+Because $\MR$ is non-singular, the rank of $\Mnu$ equals $m$ plus the rank of
+the Schur complement $-\mD\MR^{-1}\mD^T$, that is $m+\min(n,m)$ for generic
+$\mD$. Hence $\Mnu$ has
+\begin{equation}
+  k = m + \min(n,m), \qquad n_0 = \max(n-m, 0)
+  \label{eq:counting}
+\end{equation}
+massive and massless states, respectively.
+For $n>m$ the massless states can be isolated in closed form. There is a
+unitary $W$ with $W^T\mD = \bigl(\begin{smallmatrix} 0 \\ \mD' \end{smallmatrix}\bigr)$
+and $\mD'$ an $m\times m$ matrix. The columns of $W$ are an orthonormal basis
+of the null space of $\mD^T$, followed by one of the column space of $\mD^*$.
+The congruence by $\diag(W,1)$ decouples $n-m$ massless active states and
+leaves an $(m,m)$ seesaw with Dirac matrix $\mD'$. In this way $(2,1)$ and
+$(3,1)$ reduce to $(1,1)$, and the minimal seesaw $(3,2)$ to $(2,2)$, at the
+cost of the square roots in $W$.
+
+Without loss of generality we take $\MR = \diag(M_1,\dots,M_m)$ with
+$M_i>0$, by a unitary rotation of the singlets. Rephasing the active fields
+then removes one phase from each row of $\mD$ (the charged leptons are
+rephased along with them). The physical parameters are the $m$ masses $M_i$,
+the $nm$ moduli $|(\mD)_{\alpha i}|$, and
+\begin{equation}
+  n(m-1) \ \text{phases}.
+  \label{eq:phases}
+\end{equation}
+This gives $11$ real parameters for $(3,2)$ and $18$ for $(3,3)$, as expected.
+In the code we fix the phases of the first column of $\mD$ to zero. We call
+the case with all phases zero ``real $\mD$'' and the general case ``complex
+$\mD$''.
+
+\subsection{Characteristic polynomials}
+\label{sec:charpoly}
+
+The physical masses are roots of a characteristic polynomial. For real $\mD$
+we use $\det(\lambda-\Mnu)$, whose roots are the signed masses $\lambda_i$.
+For complex $\mD$ we use $\det(\lambda-\Mnu^\dagger\Mnu)$, whose roots are
+the squared masses $m_i^2$. In both cases the massless states give a factor
+$\lambda^{n_0}$. We call the remaining monic factor, of degree $k$, the
+\emph{reduced characteristic polynomial} $P_{n,m}(\lambda)$; its coefficients
+are polynomials in the entries of $\mD$, $\mD^*$ and $\MR$. Whether the
+masses can be written in radicals is a property of $P_{n,m}$ alone, and is
+the subject of Sec.~\ref{sec:galois}. Once a mass is known, the corresponding
+column of $U$ follows rationally, for instance from a column of the adjugate
+of $\Mnu^\dagger\Mnu - m_i^2$. The mixing is therefore no harder to write in
+closed form than the masses.
+
+\subsection{First-order seesaw expansion}
+\label{sec:expansion}
+
+For $\mD\ll\MR$ the matrix $\Mnu$ can be block-diagonalized order by order in
+$\mD\MR^{-1}$~\cite{Schechter:1981cv,Grimus:2000vj}. In the basis with $\MR$
+real and diagonal, the active--heavy mixing is
+\begin{equation}
+  \Theta \simeq \mD^*\MR^{-1},
+  \label{eq:theta-lo}
+\end{equation}
+up to the phases of the heavy columns. The light and heavy mass matrices are
+\begin{align}
+  m_\nu &= m_\nu^{(0)} - \tfrac12\left(\Theta^*\Theta^T m_\nu^{(0)}
+          + m_\nu^{(0)}\,\Theta\Theta^\dagger\right) + \order(\mD^6),
+  \label{eq:mnu-nlo}\\
+  M_N &= \MR + \tfrac12\left(\MR^{-1}\mD^T\mD^* + \mD^\dagger\mD\,\MR^{-1}\right)
+         \nonumber\\ &\quad + \order(\mD^4),
+  \label{eq:MN-nlo}
+\end{align}
+with the familiar seesaw formula $m_\nu^{(0)}=-\mD\MR^{-1}\mD^T$. The physical
+masses are the Takagi values of $m_\nu$ and $M_N$. We checked
+Eqs.~\eqref{eq:mnu-nlo} and~\eqref{eq:MN-nlo} numerically against the exact
+spectrum of $\Mnu$. Their relative errors fall as $\epsilon^4$ in the scale
+$\epsilon$ of $\mD\MR^{-1}$, whereas the leading terms
+$m_\nu^{(0)}$ and $\MR$ are off by $\order(\epsilon^2)$. Inserting
+Eq.~\eqref{eq:theta-lo} in Eq.~\eqref{eq:eta} gives the usual first-order
+non-unitarity $\eta\simeq\tfrac12\Theta\Theta^\dagger$.
+
+The Casas--Ibarra parametrization~\cite{Casas:2001sr} inverts the leading
+term. With $m_\nu^{(0)} = V^* d\, V^\dagger$, $d=\diag(m_1,\dots,m_n)$ the
+light masses, $D=\MR=\diag(M_1,\dots,M_m)$ and $V$ the PMNS matrix,
+\begin{equation}
+  \mD = i\, V^*\, d^{1/2}\, R^T D^{1/2},
+  \label{eq:ci-lo}
+\end{equation}
+where $R$ is a complex $m\times n$ matrix with $R R^T = 1_m$ such that
+$R^TR$ projects onto the massive light states. For $(3,2)$, $R$ depends
+on one complex angle $z$. Equation~\eqref{eq:ci-lo} reproduces
+$m_\nu^{(0)}$ exactly but not the spectrum of $\Mnu$: the light masses,
+the unitary part $V$ of the mixing and the heavy masses all receive
+corrections of relative order $\Theta^2$. Section~\ref{sec:exactci} gives
+the exact version.
+
+\subsection{One generation}
+\label{sec:11}
+
+The case $(n,m)=(1,1)$ fixes ideas. For real $\mD=m_D$ and $\MR=M$, the
+eigenvalues of $\Mnu$ are $\lambda_\mp = \tfrac12\bigl(M\mp\sqrt{M^2+4m_D^2}\bigr)$,
+so
+\begin{equation}
+  m_{1,2} = \frac{M}{2}\left(\sqrt{1+4\epsilon^2}\mp1\right), \qquad
+  \tan 2\theta = 2\epsilon,
+  \label{eq:11-exact}
+\end{equation}
+with $\epsilon = m_D/M$ and $\theta$ the active--heavy mixing angle. The
+expansion gives $m_1 = M(\epsilon^2-\epsilon^4+2\epsilon^6+\dots)$. The
+seesaw formula $m_1\simeq M\epsilon^2$ therefore has relative error
+$\epsilon^2$, the next order $M(\epsilon^2-\epsilon^4)$ has relative error
+$2\epsilon^4$, and $\theta\simeq\epsilon$ has relative error
+$\tfrac43\epsilon^2$. For complex $m_D$ only $|m_D|$ enters the masses, and its
+phase moves to the Majorana phases. In this case the exact result is trivial.
+The question is how much of this simplicity survives for $n,m>1$.
